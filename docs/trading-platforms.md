@@ -16,7 +16,8 @@ Related repos: `trading-lab-source` keeps the stocks course material until it is
 collection. `trading-lab` is the original gap-and-go pipeline. `trading-lab-kraken-bot` is the archived crypto
 prototype.
 
-All of it is **paper trading only**. No repo here holds a way to reach a real-money account.
+All of it is **paper trading only**. No repo here holds a way to reach a real-money account, with one exception
+recorded in D-030: the `quantdesk-*` repos, described in the QuantDesk section below.
 
 ## The separation contract
 
@@ -55,3 +56,32 @@ All of it is **paper trading only**. No repo here holds a way to reach a real-mo
    ([`naming.md`](naming.md) has the rename steps).
 
 Each new repo joins [`catalog.yaml`](../catalog.yaml) as `planned` first and becomes `active` when it exists.
+
+## QuantDesk: the live desk (D-029, D-030)
+
+QuantDesk is a separate catalog product, not a platform under the separation contract above. It is the owner's
+live-money desk on one Alpaca brokerage account, built next to the paper platform and never inside it.
+
+| Repo | Holds |
+|---|---|
+| `quantdesk-core` | arming and safety checks, ids, hash-chained ledger, clock and calendar, config, the `contracts/` schemas every other repo pins by hash |
+| `quantdesk-execution` | the order gateway: the only holder of the live trading key |
+| `quantdesk-market-data` | SIP and OPRA streams and REST, halts, calendar, data quality, the rate budget |
+| `quantdesk-gap-hunter`, `quantdesk-options-clone` | the two robots' decision logic; they emit order intents only |
+| `quantdesk-research` | replays, transaction-cost analysis, attribution, drift, the `QD-` registry |
+| `quantdesk-api`, `quantdesk-console` | the control plane and the dashboard |
+| `quantdesk-infra` | compose, images, host bootstrap, deploy and rollback, backups, runbooks |
+
+How it relates to the paper platform:
+
+1. Code moves from `trading-lab-research` by **copy at a recorded commit**, never by import, submodule or move.
+2. The paper platform is the lab. Every experiment, drill and lesson runs there on its paper accounts; nothing is
+   tested on the live account.
+3. The two share the owner's Alpaca login and nothing else: no host, no secrets file, no dashboard, no state.
+4. Within QuantDesk the D-026 clause 7 ("no shared code library") does not apply: the safety code lives once, in
+   `quantdesk-core`, and every consumer pins a release by hash.
+
+Live-money governance (D-030). The owner alone opens and funds the account, holds and enters every key, sets
+every dollar limit and arms each trading session. The host runs in a GCP project that no agent credential can
+reach. Agents build, test and review; they never see a key, run a host command there, arm trading or place an
+order. Each `quantdesk-*` repo's `AGENTS.md` restates this list.

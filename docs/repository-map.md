@@ -5,7 +5,7 @@ from [`catalog.yaml`](../catalog.yaml) by `make render`; edit the catalog, not t
 when the two disagree.
 
 <!-- catalog:start -->
-_Generated from [`catalog.yaml`](https://github.com/Algorythmos-AI/algorythmos-handbook/blob/main/catalog.yaml) (updated 2026-11-17). Edit the catalog, not this block._
+_Generated from [`catalog.yaml`](https://github.com/Algorythmos-AI/algorythmos-handbook/blob/main/catalog.yaml) (updated 2026-11-29). Edit the catalog, not this block._
 
 ### In this org
 
@@ -150,6 +150,22 @@ Stocks and options paper-trading research — the stocks desk, the options works
 | [`trading-lab-docs`](https://github.com/Algorythmos-AI/trading-lab-docs) | docs | active | — | private | `main` | vercel | Created 2026-10-12. One documentation site for the trading platforms (stocks and options, crypto, forex HFT) and the shared knowledge base: what is built, how it runs, where each stands and the roadmap, with design records and runbooks copied from each repository at a recorded commit. Served at docs.algorythmos.com (sign-in required, so no url here) from Vercel project trading-lab-docs through the Git integration, with Vercel Authentication on all deployments. Runs no Actions: pnpm check and a pre-push hook are the gate. Holds no specification text, research prose or knowledge-base text. algorythmos-docs (the document-processing product's docs) is a separate repository. |
 | [`trading-focus-card-ledger`](https://github.com/Algorythmos-AI/trading-focus-card-ledger) | data | active | — | **public** → private | `main` | — | Created 2026-10-28; catalogued 2026-11-09. Renamed from focus-card-ledger on 2026-11-16 to carry the trading prefix (GitHub redirects the old name). Pre-registered Top 4 Focus Card predictions committed before the open, scored after the close against broker bars; sends the Card record page of the trading-lab-research dashboard. Research only: places and suggests no orders. Holds market data, so never public. |
 | [`trading-options-funnel`](https://github.com/Algorythmos-AI/trading-options-funnel) | data | active | — | private | `main` | — | Created 2026-11-17 (owner). Runs no Actions while the org's Actions billing is failing: make check and a pre-push hook are the gate until then. Part of the stocks and options platform (options-lab), so reading trading-lab-research is not a cross-platform import: it reads that repository at a pinned commit and never copies or moves its registered code. Measures the Radar to Options selection funnel: logs every candidate with a verdict and reason, seals what the research routines send, and publishes one signed document to the trading-lab-research dashboard. Research only: places and suggests no orders. trading-focus-card-ledger stays separate because registered experiments name it. |
+
+#### QuantDesk
+
+Live-money trading desk on an Alpaca brokerage account — two robots ported from Trading Lab's paper desks, an order gateway with broker-side protection, its own API and console, on a dedicated host. Trading Lab stays the paper lab (D-029, D-030).
+
+| Repo | Kind | Status | Live at | Visibility | Default branch | Ships to | Notes |
+|---|---|---|---|---|---|---|---|
+| [`quantdesk-core`](https://github.com/Algorythmos-AI/quantdesk-core) | library | planned | — | private | `integration` | — | Planned 2026-11-29 (D-029). Shared library: arming and safety checks, ids, hash-chained ledger, New York clock and calendar, config, publish and alert clients, and the contracts/ JSON Schemas every quantdesk repo pins by hash. |
+| [`quantdesk-execution`](https://github.com/Algorythmos-AI/quantdesk-execution) | service | planned | — | private | `integration` | gcp | Planned 2026-11-29 (D-029, D-030). The order gateway: the only service holding the live trading key; outbox, broker-side stops, dollar limits, kill states, leases, end-of-day broker reconciliation. Ported from trading-lab-research brokers, oms and risk at a pinned commit. |
+| [`quantdesk-market-data`](https://github.com/Algorythmos-AI/quantdesk-market-data) | service | planned | — | private | `integration` | gcp | Planned 2026-11-29 (D-029). SIP and OPRA streams and REST on the shared Alpaca login, halts and LULD, calendar, data-quality checks and a rate budget; the only holder of data credentials. |
+| [`quantdesk-gap-hunter`](https://github.com/Algorythmos-AI/quantdesk-gap-hunter) | service | planned | — | private | `integration` | gcp | Planned 2026-11-29 (D-029). Gap Hunter decision logic ported from trading-lab-research (runner_s, scanner, premarket routine); emits order intents only. |
+| [`quantdesk-options-clone`](https://github.com/Algorythmos-AI/quantdesk-options-clone) | service | planned | — | private | `integration` | gcp | Planned 2026-11-29 (D-029). Options Clone decision logic ported from trading-lab-research (runner_o, options); emits order intents only. |
+| [`quantdesk-research`](https://github.com/Algorythmos-AI/quantdesk-research) | data | planned | — | private | `integration` | — | Planned 2026-11-29 (D-029). Golden replays, transaction-cost analysis, P&L attribution, live-vs-paper drift, the QD- record registry and the evidence gates for raising budgets. Places no orders. |
+| [`quantdesk-api`](https://github.com/Algorythmos-AI/quantdesk-api) | service | planned | — | private | `integration` | gcp | Planned 2026-11-29 (D-029). Control plane: signed ingest, Postgres read models, SSE, owner controls with an audit log, health. |
+| [`quantdesk-console`](https://github.com/Algorythmos-AI/quantdesk-console) | web | planned | — | private | `integration` | gcp | Planned 2026-11-29 (D-029). The live desk's dashboard (Next.js) behind Cloudflare Access; reads only quantdesk-api. |
+| [`quantdesk-infra`](https://github.com/Algorythmos-AI/quantdesk-infra) | infra | planned | — | private | `integration` | gcp | Planned 2026-11-29 (D-029). Compose projects, images, host bootstrap, egress proxy, deploy and rollback, backups, monitoring, runbooks and the architecture blueprint for quantdesk-host. |
 
 #### HFT Lab
 
